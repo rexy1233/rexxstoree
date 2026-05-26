@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REXSTORE SYSTEM - Premium Game & SMM Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #060913;
+            --bg-card: #0b1120;
+            --bg-input: #121a30;
+            --primary-orange: #ff6600;
+            --primary-hover: #e05a00;
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(255, 102, 0, 0.2);
+            --shadow-glow: rgba(255, 102, 0, 0.25);
+        }
+
+        * {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(255, 102, 0, 0.08) 0%, rgba(6, 9, 13, 0) 100%);
+            padding: 25px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .top-navbar-control {
+            max-width: 1000px; margin: 0 auto 15px auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .menu-trigger-btn {
+            background: transparent; border: none;
+            color: var(--text-white); font-size: 22px; cursor: pointer;
+        }
+
+        .badge-trust {
+            background: rgba(255, 102, 0, 0.12);
+            color: var(--primary-orange);
+            border: 1px solid rgba(255, 102, 0, 0.4);
+            padding: 6px 14px; border-radius: 30px;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;
+            box-shadow: 0 0 15px var(--shadow-glow);
+        }
+
+        .brand-center-wrapper { text-align: center; margin-top: 10px; }
+        .main-brand-logo { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase; }
+        .main-brand-logo span { color: var(--primary-orange); text-shadow: 0 0 20px var(--shadow-glow); }
+        .main-brand-sub { color: var(--text-muted); font-size: 12px; margin-top: 6px; }
+
+        .broadcast-logger-container {
+            background: rgba(11, 17, 32, 0.7);
+            border: 1px dashed rgba(255, 102, 0, 0.25);
+            max-width: 480px; margin: 16px auto 0 auto;
+            padding: 10px 14px; border-radius: 8px;
+            font-size: 12px; display: flex; align-items: center; gap: 10px;
+        }
+
+        .status-pulse-dot {
+            width: 7px; height: 7px; background-color: #22c55e;
+            border-radius: 50%; flex-shrink: 0; animation: signalPulse 1.6s infinite;
+        }
+
+        @keyframes signalPulse {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+            70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        #typewriter-text-engine { color: #e2e8f0; font-weight: 600; text-align: left; }
+        .dashboard-tab-bar {
+            display: flex; gap: 8px; padding: 6px;
+            max-width: 650px; margin: 20px auto;
+            background: var(--bg-card); border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .dashboard-tab-bar::-webkit-scrollbar { display: none; }
+
+        .tab-trigger {
+            background: transparent; border: none; color: var(--text-muted);
+            padding: 10px 16px; font-size: 11px; font-weight: 700;
+            border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
+            display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+        }
+        .tab-trigger.active-tab, .tab-trigger:hover {
+            background: var(--primary-orange); color: var(--text-white);
+            box-shadow: 0 4px 12px var(--shadow-glow);
+        }
+
+        .content-viewport-section { display: none; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+        .content-viewport-section.active-viewport { display: block; }
+        
+        /* Kotak-Kotak Grid Simetris Sesuai Video */
+        .products-responsive-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 12px; margin-top: 10px;
+        }
+        @media (min-width: 768px) {
+            .products-responsive-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .store-item-card {
+            background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 12px; padding: 14px; display: flex; flex-direction: column;
+            justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
+        }
+        .store-item-card:hover { transform: translateY(-3px); border-color: var(--border-glow); box-shadow: 0 4px 15px rgba(255,102,0,0.1); }
+        
+        .card-header-title { font-size: 13.5px; font-weight: 700; margin-bottom: 6px; color: var(--text-white); line-height: 1.3; }
+        .card-body-description { font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 10px; min-height: 32px; }
+
+        .embedded-calculator-box {
+            background: rgba(6, 9, 13, 0.5); border-radius: 6px;
+            padding: 8px; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.01);
+        }
+        .calc-flex-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+        .quantity-stepper-wrapper { display: flex; align-items: center; gap: 8px; background: var(--bg-input); padding: 2px 6px; border-radius: 4px; }
+        .stepper-action-btn { background: transparent; border: none; color: var(--primary-orange); font-size: 14px; font-weight: 800; cursor: pointer; }
+        .stepper-current-value { font-weight: 700; font-size: 11.5px; min-width: 16px; text-align: center; }
+
+        .smm-input-field-group {
+            display: flex; align-items: center; background: var(--bg-input);
+            border-radius: 6px; padding: 5px 8px; margin-bottom: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .smm-input-field-group input { background: transparent; border: none; color: #fff; font-size: 11.5px; font-weight: 700; width: 100%; outline: none; }
+        .smm-input-field-group span { font-size: 9.5px; color: var(--text-muted); white-space: nowrap; }
+
+        .price-tag-render { font-size: 15px; font-weight: 800; color: var(--primary-orange); margin-bottom: 10px; }
+        .price-tag-render span { font-size: 10px; color: var(--text-muted); font-weight: 400; }
+        
+        .action-submit-btn { background: var(--primary-orange); color: #fff; border: none; width: 100%; padding: 8px; border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .action-submit-btn:hover { background: var(--primary-hover); }
+
+        /* Side Drawer Navigation */
+        .side-navigation-drawer { position: fixed; top: 0; left: -280px; width: 280px; height: 100%; background: var(--bg-card); border-right: 1px solid var(--border-glow); z-index: 10000; padding: 24px; transition: left 0.3s cubic-bezier(0.1, 0.9, 0.2, 1); }
+        .side-navigation-drawer.drawer-open { left: 0; }
+        .drawer-close-trigger { text-align: right; margin-bottom: 20px; font-size: 20px; color: var(--text-muted); cursor: pointer; }
+        .drawer-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--text-white); text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+        .drawer-menu-item:hover { background: rgba(255, 102, 0, 0.1); color: var(--primary-orange); }
+
+        /* Modals & Popups Layout */
+        .modal-view-backdrop { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(3, 5, 10, 0.85); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 16px; }
+        .modal-surface-container { background: var(--bg-card); border: 1px solid var(--border-glow); width: 100%; max-width: 400px; border-radius: 16px; padding: 20px; position: relative; }
+        .modal-headline-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .modal-dismiss-cross { position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
+        
+        .form-input-element-group { margin-bottom: 12px; }
+        .form-input-element-group label { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
+        .form-input-element-group input, .form-input-element-group textarea { width: 100%; background: var(--bg-input); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 6px; padding: 10px; color: #fff; font-size: 12.5px; outline: none; }
+        
+        .receipt-summary-invoice { background: rgba(255, 102, 0, 0.04); border: 1px dashed var(--border-glow); border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 11.5px; }
+        .invoice-summary-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .invoice-summary-row:last-child { margin-bottom: 0; font-weight: 700; color: var(--primary-orange); }
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 40px; margin-bottom: 12px; opacity: 0.3; }
+        .footer-watermark { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 40px; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div id="app-side-drawer" class="side-navigation-drawer">
+        <div class="drawer-close-trigger" onclick="toggleAppDrawer(false)">&times;</div>
+        <div style="font-size: 11px; font-weight: 800; color: var(--primary-orange); margin-bottom: 16px; letter-spacing: 1px;">MENU & KOMUNITAS</div>
+        
+        <a href="https://whatsapp.com/channel/0029VbD8VNhGufIxTfBnAX23" target="_blank" class="drawer-menu-item"><i class="fab fa-whatsapp"></i> Saluran</a>
+        
+        <div class="drawer-menu-item" onclick="openWebDevelopmentModal()"><i class="fas fa-code"></i> Buat Web Site</div>
+        
+        <div class="drawer-menu-item" onclick="openDiscordFrame()"><i class="fab fa-discord"></i> Discord Owner</div>
+        
+        <a href="https://www.tiktok.com/@rexyah.life" target="_blank" class="drawer-menu-item"><i class="fab fa-tiktok"></i> TikTok Rexyah</a>
+    </div>
+
+    <header>
+        <div class="top-navbar-control">
+            <button class="menu-trigger-btn" onclick="toggleAppDrawer(true)"><i class="fas fa-bars"></i></button>
+            <div class="badge-trust"><i class="fas fa-shield-alt"></i> AMANAH 100%</div>
+        </div>
+        <div class="brand-center-wrapper">
+            <h1 class="main-brand-logo">REX<span>STORE</span>!</h1>
+            <p class="main-brand-sub">Platform Penyedia Jasa Pengembangan Game & Solusi Optimasi Media Sosial Terpercaya</p>
+        </div>
+        <div class="broadcast-logger-container">
+            <div class="status-pulse-dot"></div>
+            <div id="typewriter-text-engine">Inisialisasi sistem...</div>
+        </div>
+    </header>
+
+    <nav class="dashboard-tab-bar">
+        <button class="tab-trigger active-tab" id="tab-lnk-build" onclick="routeDashboardTab('build')"><i class="fas fa-cube"></i> JASA MAP DLL.</button>
+        <button class="tab-trigger" id="tab-lnk-smm" onclick="routeDashboardTab('smm')"><i class="fas fa-bolt"></i> SMM PANEL</button>
+        <button class="tab-trigger" id="tab-lnk-dash" onclick="routeDashboardTab('dash')"><i class="fas fa-chart-bar"></i> DASHBOARD / RIWAYAT</button>
+    </nav>
+
+    <div id="v-port-build" class="content-viewport-section active-viewport">
+        <div class="products-responsive-grid">
+            
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Arena Gunung Balapan / Survival (5 CP)</div>
+                    <div class="card-body-description">Peta terjal pegunungan dengan rintangan berputar murni.</div>
+                    <div class="embedded-calculator-box">
+                        <div class="calc-flex-row">
+                            <span>Kuantitas</span>
+                            <div class="quantity-stepper-wrapper">
+                                <button class="stepper-action-btn" onclick="modifyItemQuantity('mount', -1)">-</button>
+                                <span class="stepper-current-value" id="qty-lbl-mount">1</span>
+                                <button class="stepper-action-btn" onclick="modifyItemQuantity('mount', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="price-tag-render" id="price-lbl-mount">Rp 100.000</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Arena Gunung Balapan (5 CP)', 100000, 'mount', true)"><i class="fas fa-shopping-cart"></i> Pesan</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Struktur Club Hangout Mewah</div>
+                    <div class="card-body-description">Interior klub malam premium modern dengan efek lampu panggung.</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Rp 300.000</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Club Mewah', 300000, 'static', false)"><i class="fas fa-shopping-cart"></i> Pesan</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Map Hangout Area</div>
+                    <div class="card-body-description">Zona bersantai estetik outdoor dengan vegetasi rapi.</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Rp 200.000</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Map Hangout Area', 200000, 'static', false)"><i class="fas fa-shopping-cart"></i> Pesan</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Modeling / Aset 3D</div>
+                    <div class="card-body-description">Item kustom fungsional, perabotan aman untuk Studio Lite.</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Rp 20.000</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Modeling / Aset 3D', 20000, 'static', false)"><i class="fas fa-shopping-cart"></i> Pesan</button>
+                </div>
+            </div>
+
+        </div>
+        <div style="margin-top: 20px; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: var(--primary-orange); letter-spacing: 0.5px;">LAYANAN PENGEMBANGAN LAINNYA</div>
+        <div class="products-responsive-grid">
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Copy / Rintangan Map</div>
+                    <div class="card-body-description">Kloning layout peta lama & rintangan presisi.</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Estimasi Biaya</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Copy / Rintangan Map', 0, 'static', false)"><i class="fas fa-cog"></i> Hubungi</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Dekorasi Map</div>
+                    <div class="card-body-description">Penyusunan kosmetik lingkungan alami atmosferik.</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Estimasi Biaya</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Dekorasi Map', 0, 'static', false)"><i class="fas fa-paint-brush"></i> Hubungi</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Perbaikan Backdoor</div>
+                    <div class="card-body-description">Pembersihan virus dropper dan celah keamanan exploit.</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Estimasi Biaya</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Perbaikan Backdoor', 0, 'static', false)"><i class="fas fa-shield-alt"></i> Amankan</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Req Rintangan / CP</div>
+                    <div class="card-body-description">Kustomisasi mekanika rintangan berjalan dinamis.</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Estimasi Biaya</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Req Rintangan / CP', 0, 'static', false)"><i class="fas fa-tools"></i> Request</button>
+                </div>
+            </div>
+
+            <div class="store-item-card" style="grid-column: span 2;">
+                <div>
+                    <div class="card-header-title" style="color:var(--primary-orange)">Jasa Game Full Sistem</div>
+                    <div class="card-body-description">Pembuatan game lengkap dari nol (UI/UX, DataStore, Map, System Scripting).</div>
+                </div>
+                <div>
+                    <div class="price-tag-render">Konsultasi Admin</div>
+                    <button class="action-submit-btn" onclick="dispatchCheckoutSequence('Jasa Game Full Sistem', 0, 'static', false)"><i class="fas fa-gamepad"></i> Diskusikan Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="v-port-smm" class="content-viewport-section">
+        <div class="products-responsive-grid">
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">TikTok Followers Premium</div>
+                    <div class="card-body-description">Injeksi followers akun TikTok dengan drop rendah.</div>
+                    <div class="smm-input-field-group">
+                        <input type="number" id="smm-qty-tkf" value="100" min="35" oninput="executeSmmRealtimeCalc('tkf', 50)">
+                        <span>Jumlah</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="price-tag-render" id="smm-price-tkf">Rp 5.000 <span>(Rp50/Foll)</span></div>
+                    <button class="action-submit-btn" onclick="dispatchSmmCheckout('TikTok Followers Premium', 'tkf', 50)"><i class="fas fa-bolt"></i> Order</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">TikTok Likes Terjamin</div>
+                    <div class="card-body-description">Meningkatkan jumlah suka pada postingan video TikTok.</div>
+                    <div class="smm-input-field-group">
+                        <input type="number" id="smm-qty-tkl" value="100" min="35" oninput="executeSmmRealtimeCalc('tkl', 30)">
+                        <span>Jumlah</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="price-tag-render" id="smm-price-tkl">Rp 3.000 <span>(Rp30/Like)</span></div>
+                    <button class="action-submit-btn" onclick="dispatchSmmCheckout('TikTok Likes Terjamin', 'tkl', 30)"><i class="fas fa-bolt"></i> Order</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">TikTok Views Instan</div>
+                    <div class="card-body-description">Menambah jumlah tayangan video TikTok agar masuk FYP.</div>
+                    <div class="smm-input-field-group">
+                        <input type="number" id="smm-qty-tkv" value="500" min="100" oninput="executeSmmRealtimeCalc('tkv', 10)">
+                        <span>Jumlah</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="price-tag-render" id="smm-price-tkv">Rp 3.000 <span>(Rp30/View)</span></div>
+                    <button class="action-submit-btn" onclick="dispatchSmmCheckout('TikTok Views Instan', 'tkv', 10)"><i class="fas fa-bolt"></i> Order</button>
+                </div>
+            </div>
+
+            <div class="store-item-card">
+                <div>
+                    <div class="card-header-title">Instagram Followers Active</div>
+                    <div class="card-body-description">Followers akun Instagram kualitas akun aktif Indonesia.</div>
+                    <div class="smm-input-field-group">
+                        <input type="number" id="smm-qty-igf" value="100" min="35" oninput="executeSmmRealtimeCalc('igf', 220)">
+                        <span>Jumlah</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="price-tag-render" id="smm-price-igf">Rp 6.000 <span>(Rp60/Foll)</span></div>
+                    <button class="action-submit-btn" onclick="dispatchSmmCheckout('Instagram Followers Active', 'igf', 220)"><i class="fas fa-bolt"></i> Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="v-port-dash" class="content-viewport-section">
+        <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.02);">
+            <div class="card-header-title" style="margin-bottom: 14px;"><i class="fas fa-history" style="color:var(--primary-orange)"></i> Sesi Transaksi Berjalan Anda</div>
+            <div id="history-logs-terminal">
+                <div class="empty-state"><i class="fas fa-folder-open"></i><p style="font-size: 12px; margin-top: 8px;">Tidak ditemukan rekam data pemesanan pada sesi ini.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-watermark">DEVELOPER REXSTUDIO &copy; 2026. ALL RIGHTS RESERVED.</div>
+    <div id="app-modal-backdrop" class="modal-view-backdrop">
+        <div class="modal-surface-container">
+            <button class="modal-dismiss-cross" onclick="toggleAppModal('app-modal-backdrop', false)">&times;</button>
+            <div class="modal-headline-title" id="app-modal-header-lbl"><i class="fas fa-shopping-cart"></i> Detail Transaksi</div>
+            <div class="receipt-summary-invoice">
+                <div class="invoice-summary-row"><span>Nama Produk:</span> <span id="inv-prod-title">-</span></div>
+                <div class="invoice-summary-row"><span>Volume Pesanan:</span> <span id="inv-prod-qty">-</span></div>
+                <div class="invoice-summary-row"><span>Total Tagihan:</span> <span id="inv-prod-total">-</span></div>
+            </div>
+            <div class="form-input-element-group">
+                <label>Nama Pembeli / Nickname</label>
+                <input type="text" id="form-buyer-name" placeholder="Ketik nama panggilan Anda...">
+            </div>
+            <div class="form-input-element-group">
+                <label id="form-dynamic-target-lbl">Link Target / Catatan</label>
+                <textarea id="form-buyer-target" placeholder="Tempel URL akun atau rincian pengerjaan..."></textarea>
+            </div>
+            <button class="action-submit-btn" id="modal-submit-integration-btn"><i class="fab fa-whatsapp"></i> Kirim Ke WhatsApp</button>
+        </div>
+    </div>
+
+    <div id="web-modal-backdrop" class="modal-view-backdrop">
+        <div class="modal-surface-container">
+            <button class="modal-dismiss-cross" onclick="toggleAppModal('web-modal-backdrop', false)">&times;</button>
+            <div class="modal-headline-title"><i class="fas fa-code" style="color:var(--primary-orange)"></i> Pembuatan Web Site Premium</div>
+            <div class="form-input-element-group">
+                <label>Nama Klien / Instansi</label>
+                <input type="text" id="web-client-name" placeholder="Masukkan nama Anda...">
+            </div>
+            <div class="form-input-element-group">
+                <label>Spesifikasi & Fitur Web Yang Diinginkan</label>
+                <textarea id="web-spec" placeholder="Contoh: Saya ingin web portofolio toko topup, ada tombol slider gambar dan link transaksi..."></textarea>
+            </div>
+            <div class="form-input-element-group">
+                <label>Pesan Tambahan</label>
+                <textarea id="web-notes" placeholder="Contoh: Tolong buatkan desain bernuansa gelap emas..."></textarea>
+            </div>
+            <button class="action-submit-btn" onclick="submitWebDevelopmentOrder()"><i class="fab fa-whatsapp"></i> Kirim Spesifikasi Web</button>
+        </div>
+    </div>
+
+    <div id="discord-modal-backdrop" class="modal-view-backdrop">
+        <div class="modal-surface-container" style="text-align: center;">
+            <button class="modal-dismiss-cross" onclick="toggleAppModal('discord-modal-backdrop', false)">&times;</button>
+            <div class="modal-headline-title" style="justify-content: center;"><i class="fab fa-discord" style="color:#5865F2"></i> Hubungi via Discord</div>
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">Silakan tambahkan akun Discord owner secara mandiri untuk memulai obrolan proyek:</p>
+            <div style="background: var(--bg-input); padding: 12px; border-radius: 8px; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: 0.5px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: center; align-items: center; gap: 8px;">
+                <span id="discord-username-str">rexyah21</span>
+                <button onclick="copyDiscordToClipboard()" style="background: transparent; border: none; color: var(--primary-orange); cursor: pointer; font-size: 14px;"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            <p style="font-size: 11px; color: var(--primary-orange); font-weight: 600;">Klik tombol salin di atas dan add langsung di aplikasi Discord Anda.</p>
+        </div>
+    </div>
+
+    <script>
+        const textBroadcasts = [
+            "Peta game dikembangkan secara live agar klien dapat meninjau kemajuan pengerjaan.",
+            "Seluruh sistem SMM terintegrasi secara instan dengan status pasokan low-drop.",
+            "Layanan REXSTORE bebas bug, berkinerja optimal, dan anti-comot dari studio lain."
+        ];
+        let msgIdx = 0, charIdx = 0, isClearing = false;
+        const speedWrite = 45, speedClear = 20, waitDelay = 2200;
+        const textLogEngine = document.getElementById("typewriter-text-engine");
+
+        function handleBroadcastTypewriter() {
+            let currentStr = textBroadcasts[msgIdx];
+            if (!isClearing) {
+                textLogEngine.textContent = currentStr.substring(0, charIdx + 1); charIdx++;
+                if (charIdx === currentStr.length) { isClearing = true; setTimeout(handleBroadcastTypewriter, waitDelay); return; }
+            } else {
+                textLogEngine.textContent = currentStr.substring(0, charIdx - 1); charIdx--;
+                if (charIdx === 0) { isClearing = false; msgIdx = (msgIdx + 1) % textBroadcasts.length; }
+            }
+            setTimeout(handleBroadcastTypewriter, isClearing ? speedClear : speedWrite);
+        }
+        document.addEventListener("DOMContentLoaded", function() { handleBroadcastTypewriter(); });
+
+        function toggleAppDrawer(open) { document.getElementById('app-side-drawer').classList.toggle('drawer-open', open); }
+        function toggleAppModal(id, open) { document.getElementById(id).style.display = open ? 'flex' : 'none'; }
+        
+        function openDiscordFrame() { toggleAppDrawer(false); toggleAppModal('discord-modal-backdrop', true); }
+        function openWebDevelopmentModal() { toggleAppDrawer(false); toggleAppModal('web-modal-backdrop', true); }
+
+        function copyDiscordToClipboard() {
+            navigator.clipboard.writeText("rexyah21");
+            alert("Username Discord owner (rexyah21) berhasil disalin ke clipboard!");
+        }
+
+        function routeDashboardTab(tabId) {
+            ['build', 'smm', 'dash'].forEach(t => {
+                document.getElementById('tab-lnk-' + t).classList.toggle('active-tab', t === tabId);
+                document.getElementById('v-port-' + t).classList.toggle('active-viewport', t === tabId);
+            });
+            toggleAppDrawer(false);
+        }
+
+        let rbxQuantities = { mount: 1 };
+        function modifyItemQuantity(key, step) {
+            let newVal = rbxQuantities[key] + step; if (newVal < 1) newVal = 1;
+            rbxQuantities[key] = newVal;
+            document.getElementById('qty-lbl-' + key).textContent = newVal;
+            document.getElementById('price-lbl-' + key).textContent = "Rp " + (newVal * 100000).toLocaleString('id-ID');
+        }
+
+        function executeSmmRealtimeCalc(key, unitPrice) {
+            let val = parseInt(document.getElementById('smm-qty-' + key).value);
+            if (isNaN(val) || val < 1) { document.getElementById('smm-price-' + key).innerHTML = "Rp -"; return; }
+            document.getElementById('smm-price-' + key).innerHTML = "Rp " + Math.round(val * unitPrice).toLocaleString('id-ID') + ` <span>(Rp${unitPrice}/item)</span>`;
+        }
+
+        const ENDPOINT_WA_GATEWAY = "6282342634863";
+        let activeCheckoutContext = {};
+
+        function dispatchCheckoutSequence(prodName, fixedRate, key, isDynamic) {
+            let finalQty = isDynamic ? rbxQuantities[key] : 1;
+            let finalCost = isDynamic ? (fixedRate * finalQty) : fixedRate;
+            activeCheckoutContext = { name: prodName, qty: finalQty, cost: finalCost };
+
+            document.getElementById('app-modal-header-lbl').innerHTML = '<i class="fas fa-cube" style="color:var(--primary-orange)"></i> Form Order Jasa Game';
+            document.getElementById('form-dynamic-target-lbl').textContent = "Detail Spesifikasi / Request Kustom Catatan";
+            document.getElementById('form-buyer-target').placeholder = "Contoh: Tambahkan tema malam hari dan rintangan bergerak...";
+            document.getElementById('inv-prod-title').textContent = prodName;
+            document.getElementById('inv-prod-qty').textContent = isDynamic ? (finalQty + " Paket Checkpoint") : "1 Paket Layanan";
+            document.getElementById('inv-prod-total').textContent = finalCost === 0 ? "Menunggu Estimasi" : "Rp " + finalCost.toLocaleString('id-ID');
+            toggleAppModal('app-modal-backdrop', true);
+        }
+
+        function dispatchSmmCheckout(prodName, key, ratePerUnit) {
+            let quantity = parseInt(document.getElementById('smm-qty-' + key).value);
+            let computedCost = Math.round(quantity * ratePerUnit);
+            activeCheckoutContext = { name: prodName, qty: quantity, cost: computedCost };
+
+            document.getElementById('app-modal-header-lbl').innerHTML = '<i class="fas fa-bolt" style="color:var(--primary-orange)"></i> Form Order SMM Otomatis';
+            document.getElementById('form-dynamic-target-lbl').textContent = "Link URL Target Akun / Postingan Sosmed";
+            document.getElementById('form-buyer-target').placeholder = "Contoh: https://www.tiktok.com/@username/video/...";
+            document.getElementById('inv-prod-title').textContent = prodName;
+            document.getElementById('inv-prod-qty').textContent = quantity.toLocaleString('id-ID') + " Item Layanan";
+            document.getElementById('inv-prod-total').textContent = "Rp " + computedCost.toLocaleString('id-ID');
+            toggleAppModal('app-modal-backdrop', true);
+        }
+
+        function storeTransactionToDashboardLogs(title, qty, cost) {
+            const container = document.getElementById('history-logs-terminal');
+            if (container.querySelector('.empty-state')) container.innerHTML = '';
+            let logCard = `<div style="background: rgba(255,255,255,0.01); border: 1px solid var(--border-glow); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;"><div><div style="font-weight:700; font-size:12.5px; color:#fff;">${title}</div><div style="font-size:11px; color:var(--text-muted);">Volume: ${qty}</div></div><div style="color:var(--primary-orange); font-weight:800; font-size:13px;">${cost === 0 ? 'Estimasi' : 'Rp ' + cost.toLocaleString('id-ID')}</div></div>`;
+            container.insertAdjacentHTML('afterbegin', logCard);
+        }
+
+        document.getElementById('modal-submit-integration-btn').onclick = function() {
+            let name = document.getElementById('form-buyer-name').value.trim();
+            let target = document.getElementById('form-buyer-target').value.trim();
+            if (!name || !target) { alert("Mohon lengkapi Nama Pembeli dan Detail Target."); return; }
+
+            let msg = `*NOTA PEMESANAN REXSTORE SYSTEM*\n-----------------------------------------\n👤 Nama Pembeli: ${name}\n📦 Paket Layanan: ${activeCheckoutContext.name}\n🔢 Kuantitas: ${activeCheckoutContext.qty}\n🔗 Target/Catatan: ${target}\n💰 Total Tagihan: ${activeCheckoutContext.cost === 0 ? 'Menunggu Estimasi' : 'Rp ' + activeCheckoutContext.cost.toLocaleString('id-ID')}\n-----------------------------------------\nMohon segera diproses Admin!`;
+            storeTransactionToDashboardLogs(activeCheckoutContext.name, activeCheckoutContext.qty, activeCheckoutContext.cost);
+            document.getElementById('form-buyer-name').value = ''; document.getElementById('form-buyer-target').value = '';
+            toggleAppModal('app-modal-backdrop', false);
+            window.open("https://wa.me/" + ENDPOINT_WA_GATEWAY + "?text=" + encodeURIComponent(msg), "_blank");
+        };
+
+        function submitWebDevelopmentOrder() {
+            let client = document.getElementById('web-client-name').value.trim();
+            let spec = document.getElementById('web-spec').value.trim();
+            let notes = document.getElementById('web-notes').value.trim();
+            if(!client || !spec) { alert("Mohon lengkapi Nama dan Spesifikasi website!"); return; }
+
+            let msg = `*FORM PEMESANAN WEBSITE REXSTORE*\n-----------------------------------------\n👤 Nama Klien: ${client}\n💻 Spesifikasi Web: ${spec}\n📝 Catatan Tambahan: ${notes || '-'}\n💰 Biaya: Menunggu Estimasi Admin\n-----------------------------------------\nMohon diproses Admin!`;
+            storeTransactionToDashboardLogs("Jasa Pembuatan Web Site", "1 Proyek", 0);
+            document.getElementById('web-client-name').value = ''; document.getElementById('web-spec').value = ''; document.getElementById('web-notes').value = '';
+            toggleAppModal('web-modal-backdrop', false);
+            window.open("https://wa.me/" + ENDPOINT_WA_GATEWAY + "?text=" + encodeURIComponent(msg), "_blank");
+        }
+    </script>
+</body>
+</html>
